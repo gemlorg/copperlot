@@ -1,0 +1,16 @@
+# foundry
+out/
+cache/
+broadcast/
+
+# node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# coverage
+lcov.info
+coverage/
+
+.env
+.DS_Store

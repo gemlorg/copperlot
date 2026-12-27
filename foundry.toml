@@ -1,0 +1,30 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 1_000_000
+bytecode_hash = "none"
+gas_reports = ["CopperlotExchange", "CopperlotAuctionHouse", "CopperlotPool"]
+
+[fuzz]
+runs = 512
+
+[invariant]
+runs = 128
+depth = 48
+fail_on_revert = false
+
+[fmt]
+line_length = 110
+int_types = "long"
+number_underscore = "thousands"
+multiline_func_header = "params_first"
+wrap_comments = false
+
+[lint]
+lint_on_build = false
