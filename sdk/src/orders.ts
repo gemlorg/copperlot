@@ -93,11 +93,7 @@ function checked(order: Order): Order {
   if (order.startPrice <= 0n) throw new Error("price must be positive");
   if (order.amount <= 0n) throw new Error("amount must be positive");
   if (order.endTime <= order.startTime) throw new Error("order ends before it starts");
-  if (
-    order.tokenKind === TokenKind.ERC721 &&
-    order.matchKind === MatchKind.Exact &&
-    order.amount !== 1n
-  ) {
+  if (order.tokenKind === TokenKind.ERC721 && order.matchKind === MatchKind.Exact && order.amount !== 1n) {
     throw new Error("amount must be 1 for a single ERC-721");
   }
   return order;

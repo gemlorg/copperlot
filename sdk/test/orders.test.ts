@@ -1,7 +1,16 @@
 import { concat, encodeAbiParameters, keccak256, zeroAddress, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { describe, expect, it } from "vitest";
-import { MatchKind, MerkleTree, TokenKind, TokenSet, buildAsk, buildBid, signOrders, unitPriceAt } from "../src/index.js";
+import {
+  MatchKind,
+  MerkleTree,
+  TokenKind,
+  TokenSet,
+  buildAsk,
+  buildBid,
+  signOrders,
+  unitPriceAt,
+} from "../src/index.js";
 
 const maker = "0x00000000000000000000000000000000000000a1";
 const collection = "0x00000000000000000000000000000000000000c1";
@@ -12,13 +21,21 @@ function leafOf(id: bigint): Hex {
 }
 
 function rootFrom(leaf: Hex, proof: readonly Hex[]): Hex {
-  return proof.reduce((node, s) => keccak256(BigInt(node) < BigInt(s) ? concat([node, s]) : concat([s, node])), leaf);
+  return proof.reduce(
+    (node, s) => keccak256(BigInt(node) < BigInt(s) ? concat([node, s]) : concat([s, node])),
+    leaf,
+  );
 }
 
 describe("buildAsk / buildBid", () => {
   it("fills in defaults", () => {
     const ask = buildAsk({ ...base, tokenId: 5n, price: 10n, maxFeeBps: 300 });
-    expect(ask).toMatchObject({ endPrice: 10n, amount: 1n, currency: zeroAddress, matchKind: MatchKind.Exact });
+    expect(ask).toMatchObject({
+      endPrice: 10n,
+      amount: 1n,
+      currency: zeroAddress,
+      matchKind: MatchKind.Exact,
+    });
     expect(ask.salt).toBeGreaterThan(0n);
   });
 
@@ -33,7 +50,9 @@ describe("buildAsk / buildBid", () => {
   });
 
   it("rejects orders the exchange would reject", () => {
-    expect(() => buildAsk({ ...base, tokenId: 1n, price: 1n, endPrice: 2n, maxFeeBps: 0 })).toThrow(/go down/);
+    expect(() => buildAsk({ ...base, tokenId: 1n, price: 1n, endPrice: 2n, maxFeeBps: 0 })).toThrow(
+      /go down/,
+    );
     expect(() => buildBid({ ...base, accepts: "collection", price: 2n, endPrice: 1n })).toThrow(/go up/);
     expect(() => buildAsk({ ...base, tokenId: 1n, price: 1n, amount: 2n, maxFeeBps: 0 })).toThrow(/ERC-721/);
     expect(() => buildAsk({ ...base, tokenId: 1n, price: 0n, maxFeeBps: 0 })).toThrow(/positive/);

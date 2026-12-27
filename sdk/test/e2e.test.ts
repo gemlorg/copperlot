@@ -38,7 +38,9 @@ const testClient = createTestClient({ chain: foundry, transport, mode: "anvil" }
 
 const wallet = (addressIndex: number) =>
   createWalletClient({
-    account: mnemonicToAccount("test test test test test test test test test test test junk", { addressIndex }),
+    account: mnemonicToAccount("test test test test test test test test test test test junk", {
+      addressIndex,
+    }),
     chain: foundry,
     transport,
   });
@@ -89,7 +91,12 @@ beforeAll(async () => {
   const registry = await deploy("FeeRegistry", [owner, treasury, 100]);
   const pool = await deploy("CopperlotPool", [owner]);
   const exchange = await deploy("CopperlotExchange", [owner, registry.address, pool.address]);
-  const house = await deploy("CopperlotAuctionHouse", [owner, registry.address, pool.address, exchange.address]);
+  const house = await deploy("CopperlotAuctionHouse", [
+    owner,
+    registry.address,
+    pool.address,
+    exchange.address,
+  ]);
   await send(admin!, pool, "bootstrapSpenders", [[exchange.address, house.address]]);
   deployment = {
     chainId: foundry.id,
@@ -152,7 +159,13 @@ describe("against anvil", () => {
       }),
     );
     const signed = await signOrders(seller!, deployment, asks);
-    await done(sdk.sweep(buyer!, signed.map((ask) => ({ ask, units: 4n })), 8n));
+    await done(
+      sdk.sweep(
+        buyer!,
+        signed.map((ask) => ({ ask, units: 4n })),
+        8n,
+      ),
+    );
     expect(await read(multi, "balanceOf", [buyer!.account.address, 2n])).toBe(4n);
   });
 
@@ -173,7 +186,9 @@ describe("against anvil", () => {
     const signed = await signOrder(buyer!, deployment, bid);
     const minProceeds = await sdk.quoteProceeds(bid, 21n);
     expect(minProceeds).toBe(parseEther("0.99"));
-    await done(sdk.acceptBid(seller!, signed, { tokenId: 21n, criteriaProof: accepts.proof(21n), minProceeds }));
+    await done(
+      sdk.acceptBid(seller!, signed, { tokenId: 21n, criteriaProof: accepts.proof(21n), minProceeds }),
+    );
     expect(await read(nft, "ownerOf", [21n])).toBe(buyer!.account.address);
   });
 

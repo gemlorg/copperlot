@@ -42,7 +42,8 @@ export function buildTerms(p: TermsParams): AuctionTerms {
     counter: p.counter,
     salt: p.salt ?? randomSalt(),
   };
-  if (terms.duration < 3600 || terms.duration > 30 * DAY) throw new Error("duration must be 1 hour to 30 days");
+  if (terms.duration < 3600 || terms.duration > 30 * DAY)
+    throw new Error("duration must be 1 hour to 30 days");
   if (terms.extension > 3600) throw new Error("extension can be 1 hour at most");
   if (terms.minIncrementBps < 100 || terms.minIncrementBps > 5000) {
     throw new Error("minIncrementBps must be 100 to 5000");

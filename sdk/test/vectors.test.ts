@@ -81,6 +81,7 @@ it("matches the checked in vectors", async () => {
     }),
   };
 
-  if (process.env.UPDATE_VECTORS || !existsSync(file)) writeFileSync(file, JSON.stringify(vectors, null, 2) + "\n");
+  if (process.env.UPDATE_VECTORS || !existsSync(file))
+    writeFileSync(file, JSON.stringify(vectors, null, 2) + "\n");
   expect(vectors).toEqual(JSON.parse(readFileSync(file, "utf8")));
 });
