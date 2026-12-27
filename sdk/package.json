@@ -1,0 +1,28 @@
+{
+  "name": "@copperlot/sdk",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Build, sign and submit Copperlot orders",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "abi": "node scripts/gen-abi.mjs",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --exclude '**/e2e.test.ts'"
+  },
+  "dependencies": {
+    "viem": "2.38.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.7.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}

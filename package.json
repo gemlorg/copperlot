@@ -1,0 +1,23 @@
+{
+  "name": "copperlot",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "sdk"
+  ],
+  "scripts": {
+    "build": "forge build && npm run build -w sdk",
+    "lint": "npm run lint:sol && npm run lint:fmt",
+    "lint:sol": "solhint --max-warnings 0 'src/**/*.sol' 'script/**/*.sol'",
+    "lint:fmt": "forge fmt --check && prettier --check .",
+    "fmt": "forge fmt && prettier --write .",
+    "test": "forge test && npm test -w sdk"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2",
+    "solhint": "6.0.1"
+  }
+}

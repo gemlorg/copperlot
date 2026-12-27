@@ -9,6 +9,7 @@ evm_version = "cancun"
 optimizer = true
 optimizer_runs = 1_000_000
 bytecode_hash = "none"
+fs_permissions = [{ access = "read", path = "./test/fixtures" }]
 gas_reports = ["CopperlotExchange", "CopperlotAuctionHouse", "CopperlotPool"]
 
 [fuzz]
