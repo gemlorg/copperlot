@@ -2,6 +2,7 @@
 pragma solidity ^0.8.24;
 
 import {Test} from "forge-std/Test.sol";
+import {CopperlotAuctionHouse} from "../../src/CopperlotAuctionHouse.sol";
 import {CopperlotExchange} from "../../src/CopperlotExchange.sol";
 import {CopperlotPool} from "../../src/CopperlotPool.sol";
 import {FeeRegistry} from "../../src/FeeRegistry.sol";
@@ -14,6 +15,7 @@ import {MockWETH} from "../mocks/MockWETH.sol";
 
 abstract contract BaseTest is Test {
     CopperlotExchange exchange;
+    CopperlotAuctionHouse house;
     CopperlotPool pool;
     FeeRegistry registry;
     MockWETH weth;
@@ -42,14 +44,16 @@ abstract contract BaseTest is Test {
         registry = new FeeRegistry(admin, treasury, 100); // 1%
         pool = new CopperlotPool(admin);
         exchange = new CopperlotExchange(admin, registry, pool);
+        house = new CopperlotAuctionHouse(admin, registry, pool, exchange);
 
         weth = new MockWETH();
         nft = new MockERC721();
         multi = new MockERC1155();
         art = new MockRoyaltyNFT(artist, 500);
 
-        address[] memory spenders = new address[](1);
+        address[] memory spenders = new address[](2);
         spenders[0] = address(exchange);
+        spenders[1] = address(house);
         vm.startPrank(admin);
         pool.bootstrapSpenders(spenders);
         registry.setCurrency(address(weth), true);
@@ -70,6 +74,9 @@ abstract contract BaseTest is Test {
         nft.setApprovalForAll(address(exchange), true);
         multi.setApprovalForAll(address(exchange), true);
         art.setApprovalForAll(address(exchange), true);
+        nft.setApprovalForAll(address(house), true);
+        multi.setApprovalForAll(address(house), true);
+        art.setApprovalForAll(address(house), true);
         vm.stopPrank();
     }
 
