@@ -2,8 +2,8 @@
 pragma solidity ^0.8.24;
 
 import {Test} from "forge-std/Test.sol";
-import {EscrowListings} from "../src/EscrowListings.sol";
-import {MockERC721} from "./mocks/MockERC721.sol";
+import {EscrowListings} from "../../src/deprecated/EscrowListings.sol";
+import {MockERC721} from "../mocks/MockERC721.sol";
 
 contract EscrowListingsTest is Test {
     EscrowListings market;

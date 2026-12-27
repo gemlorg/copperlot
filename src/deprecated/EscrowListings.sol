@@ -7,6 +7,7 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 /**
  * @title EscrowListings
  * @notice Fixed price ERC-721 sales. The token sits in this contract while it is listed.
+ * @custom:deprecated Replaced by signed orders on CopperlotExchange, and not part of the deploy script.
  */
 contract EscrowListings is ReentrancyGuard {
     struct Listing {
